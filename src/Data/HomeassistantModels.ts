@@ -73,3 +73,11 @@ export interface CalendarEntry {
     uid: string;
 }
 
+export interface SonosData {
+    title: string;
+    artist: string;
+    album: string;
+    state: 'playing' | 'paused' | 'idle' | 'off';
+    timestamp?: Date;
+}
+

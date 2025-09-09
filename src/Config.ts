@@ -18,9 +18,15 @@ export const PUBLIC_URL_ORIGIN = readEnvOrFail('PUBLIC_URL_ORIGIN');
 export const HOMEASSISTANT_URL = readEnvOrFail('HOMEASSISTANT_URL')
 export const HOMEASSISTANT_TOKEN = readEnvOrFail('HOMEASSISTANT_TOKEN')
 
-export const WEATHER_ENTITY_ID = readEnvOrFail('WEATHER_ENTITY_ID')
-export const OUTDOOR_TEMP_ENTITY_ID = readEnvOrFail('OUTDOOR_TEMP_ENTITY_ID')
-export const GARBAGE_CAL_ENTITY_ID = readEnvOrFail('GARBAGE_CAL_ENTITY_ID')
+// Feature flags
+export const ENABLE_WEATHER = mayReadEnv('ENABLE_WEATHER') !== 'false';
+export const ENABLE_OUTDOOR_TEMP = mayReadEnv('ENABLE_OUTDOOR_TEMP') !== 'false';
+export const ENABLE_GARBAGE_CALENDAR = mayReadEnv('ENABLE_GARBAGE_CALENDAR') === 'true';
+
+// Entity IDs (conditional based on feature flags)
+export const WEATHER_ENTITY_ID = ENABLE_WEATHER ? readEnvOrFail('WEATHER_ENTITY_ID') : undefined;
+export const OUTDOOR_TEMP_ENTITY_ID = ENABLE_OUTDOOR_TEMP ? readEnvOrFail('OUTDOOR_TEMP_ENTITY_ID') : undefined;
+export const GARBAGE_CAL_ENTITY_ID = ENABLE_GARBAGE_CALENDAR ? mayReadEnv('GARBAGE_CAL_ENTITY_ID') : undefined;
 
 
 export const IS_TEST_ENV = mayReadEnv('TEST') === 'true';

@@ -13,6 +13,7 @@
     "puppeteer": "^24.14.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "sharp": "^0.34.3",
     "tsx": "^4.19.4",
     "upng-js": "^2.1.0"
   },
@@ -22,6 +23,7 @@
     "@types/pngjs": "^6.0.5",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
+    "@types/sharp": "^0.31.1",
     "@types/supertest": "^6.0.3",
     "@types/upng-js": "^2.1.5",
     "ky": "^1.8.1",

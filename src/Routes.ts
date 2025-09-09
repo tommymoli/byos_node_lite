@@ -3,3 +3,4 @@ export const ROUTE_PLUGIN_REDIRECT = '/plugin/redirect';
 export const ROUTE_BYOS_SETUP = '/api/setup';
 export const ROUTE_BYOS_DISPLAY = '/api/display';
 export const ROUTE_BYOS_LOG = '/api/log';
+export const ROUTE_SONOS_UPDATE = '/api/custom_plugins/sonos-studio';

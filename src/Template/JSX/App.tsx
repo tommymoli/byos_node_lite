@@ -1,11 +1,10 @@
 import { TemplateDataType } from "Data/PrepareData.js";
 import TitleBar from "./TitleBar.js";
 import Weather from "./WeatherView.js";
-import { getLocalDate } from "Template/Util/DateUtil.js";
-import { LOCAL, TIMEZONE } from "Config.js";
 import GarbageView from "./Garbage.js";
+import SonosView from "./SonosView.js";
 
-export default function App(data: TemplateDataType) {
+export default function App(data: Readonly<TemplateDataType>) {
     return <div style={{
         fontSize: 22,
         display: 'flex',
@@ -16,9 +15,10 @@ export default function App(data: TemplateDataType) {
         <div className="screen">
             <div className="view view--full">
                 <div className="layout layout--col layout--left layout--stretch-x layout--top gap--large">
-                    <Weather data={data} />
-                    <div className="flex flex--row">
-                        <GarbageView garbage={data.garbage} />
+                    {data.weather && <Weather data={data} />}
+                    <div className="flex flex--row" style={{ gap: '15px' }}>
+                        {data.garbage && <GarbageView garbage={data.garbage} />}
+                        {data.sonos && <SonosView sonos={data.sonos} />}
                     </div>
                 </div>
 
